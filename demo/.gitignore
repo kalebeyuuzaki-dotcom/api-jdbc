@@ -1,0 +1,17 @@
+# Compilação e artefatos do Maven
+target/
+*.class
+*.jar
+*.war
+
+# Arquivos do ambiente do VS Code
+.vscode/
+.settings/
+.classpath
+.project
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+.env
