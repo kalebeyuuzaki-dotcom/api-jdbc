@@ -19,12 +19,12 @@ public class Livro {
     public int getId() {return this.id;}
 
     public String getNome() {return this.nome;}
-    public String setNome(String nome) {return this.nome = nome;}
+    public void setNome(String nome) {this.nome = nome;}
 
     public String getGenero() {return this.genero;}
-    public String setGenero(String genero) {return this.genero = genero;}
+    public void setGenero(String genero) {this.genero = genero;}
 
     public int getAno() {return this.ano;}
-    public int setAno(int ano) {return this.ano = ano;}
-    
+    public void setAno(int ano) {this.ano = ano;}
+
 }
