@@ -1,5 +1,6 @@
 package com.biblioteca.dto;
 
-public record LivroRequestDTO() {
-
-}
+public record LivroRequestDTO(
+    String titulo, 
+    String genero, 
+    int ano) {}
