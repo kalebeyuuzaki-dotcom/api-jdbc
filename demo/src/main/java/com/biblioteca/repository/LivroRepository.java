@@ -1,7 +1,9 @@
 package com.biblioteca.repository;
 
-import java.sql.Connection;
+import java.sql.Statement;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Connection;
 import java.sql.SQLException;
 
 import com.biblioteca.config.DatabaseConnection;
@@ -14,15 +16,22 @@ public class LivroRepository {
         String sql = "INSERT INTO livro (titulo, genero, ano) VALUES (?, ?, ?)";
 
         try (Connection conn = DatabaseConnection.conn();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             stmt.setString(1, livro.getTitulo());
             stmt.setString(2, livro.getGenero());
             stmt.setInt(3, livro.getAno());
 
             stmt.executeUpdate();
+            
+            // Pega a chave (id) gerada, e insere no id do molde.
+            try (ResultSet rs = stmt.getGeneratedKeys()) {
+                if (rs.next()) {
+                    livro.setId(rs.getLong(1));
+                }
+            }
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao salvar usuário", e);
+            throw new RuntimeException("Erro ao salvar livro. ", e);
         }
     }
 }
