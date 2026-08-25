@@ -6,17 +6,16 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DatabaseConnection {
-    public static Connection conn() {
-        Dotenv dotenv = Dotenv.load();
+    public static final Dotenv dotenv = Dotenv.load();
+    public static final String url = dotenv.get("DB_URL");
+    public static final String user = dotenv.get("DB_USER");
+    public static final String password = dotenv.get("DB_PASSWORD");
 
-        String url = dotenv.get("DB_URL");
-        String user = dotenv.get("DB_USER");
-        String password = dotenv.get("DB_PASSWORD");
-
+    public static Connection conn() {    
         try {
             return DriverManager.getConnection(url, user, password);
         } catch (SQLException e) {
-            throw new IllegalArgumentException("Erro ao conectar ao banco de dados. ", e);
+            throw new RuntimeException("Erro ao conectar ao banco de dados. ", e);
         }
     }
 }
