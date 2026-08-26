@@ -7,7 +7,5 @@ public class LivroService {
 
     public LivroService(LivroRepository repository) {
         this.repository = repository;
-    }
-
-    
+    }    
 }

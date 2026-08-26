@@ -31,6 +31,9 @@ public class LivroRepository {
                 }
             }
         } catch (SQLException e) {
+            if (e.getErrorCode() == 1062) {
+                throw new RuntimeException("Não foi possível cadastrar: Já existe um livro com esse título e ano. ");
+            }
             throw new RuntimeException("Erro ao salvar livro. ", e);
         }
     }
