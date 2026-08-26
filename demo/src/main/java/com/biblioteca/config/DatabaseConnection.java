@@ -7,9 +7,12 @@ import java.sql.SQLException;
 
 public class DatabaseConnection {
     public static final Dotenv dotenv = Dotenv.load();
-    public static final String url = dotenv.get("DB_URL");
-    public static final String user = dotenv.get("DB_USER");
-    public static final String password = dotenv.get("DB_PASSWORD");
+    private static final String url = dotenv.get("DB_URL");
+    private static final String user = dotenv.get("DB_USER");
+    private static final String password = dotenv.get("DB_PASSWORD");
+
+    // Construtor privado.
+    private DatabaseConnection() {}
 
     public static Connection conn() {    
         try {
