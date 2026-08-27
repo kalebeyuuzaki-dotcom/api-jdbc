@@ -1,4 +1,4 @@
-package com.biblioteca.Mapper;
+package com.biblioteca.mapper;
 
 import com.biblioteca.dto.LivroRequestDTO;
 import com.biblioteca.model.Livro;
