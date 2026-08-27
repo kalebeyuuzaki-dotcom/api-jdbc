@@ -13,6 +13,7 @@ public class LivroMapper {
         livro.setTitulo(dto.titulo());
         livro.setGenero(dto.genero());
         livro.setAno(dto.ano());
+        livro.setDataCriacao(null);
 
         return livro;
     }

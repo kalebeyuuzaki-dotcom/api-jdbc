@@ -29,5 +29,6 @@ public class Livro {
     public void setTitulo(String titulo) { this.titulo = titulo; }
     public void setGenero(String genero) { this.genero = genero; }
     public void setAno(int ano) { this.ano = ano; }
+    public void setDataCriacao(LocalDate dataCriacao) { this.dataCriacao = dataCriacao; }
     
 }    

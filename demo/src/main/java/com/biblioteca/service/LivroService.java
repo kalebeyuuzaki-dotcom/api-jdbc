@@ -13,7 +13,7 @@ public class LivroService {
         this.repository = repository;
     }    
 
-    public void criar(LivroRequestDTO livro) {
+    public void salvar(LivroRequestDTO livro) {
         validarDTO(livro); // Valida os dados do DTO
         repository.criar(LivroMapper.toEntity(livro)); // Passa para o Repository Convertendo em Entidade
         

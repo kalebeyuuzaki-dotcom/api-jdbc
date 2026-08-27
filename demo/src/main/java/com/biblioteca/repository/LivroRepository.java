@@ -13,7 +13,7 @@ public class LivroRepository {
 
     // 1.Cadastra novo livro
     public void criar(Livro livro) {
-        String sql = "INSERT INTO livro (titulo, genero, ano) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO livro (titulo, genero, ano, data_criacao) VALUES (?, ?, ?, ?)";
 
         try (Connection conn = DatabaseConnection.conn();
              PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -21,6 +21,7 @@ public class LivroRepository {
             stmt.setString(1, livro.getTitulo());
             stmt.setString(2, livro.getGenero());
             stmt.setInt(3, livro.getAno());
+            stmt.setObject(4, livro.getDataCriacao());
 
             stmt.executeUpdate();
             
