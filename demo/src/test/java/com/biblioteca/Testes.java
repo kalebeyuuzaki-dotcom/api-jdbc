@@ -11,7 +11,7 @@ public class Testes {
         LivroRepository repo = new LivroRepository();
         
         // Cria o DTO
-        LivroRequestDTO dto = new LivroRequestDTO("Java: Facinho", "Didáticoo", 2023);
+        LivroRequestDTO dto = new LivroRequestDTO("Java: Facinho", "Didáticoo", 1444);
 
         // Valida no Service
         LivroService ser = new LivroService(repo);

@@ -30,7 +30,7 @@ public class LivroService {
             throw new RuntimeException("O gênero não pode estar vazio. ");
         }
         int currentYear = Year.now().getValue();
-        if (dto.ano() > currentYear) {
+        if (dto.ano() > currentYear || dto.ano() < 1455) {
             throw new RuntimeException("Ano de publicação inválido. ");
         }
     }
