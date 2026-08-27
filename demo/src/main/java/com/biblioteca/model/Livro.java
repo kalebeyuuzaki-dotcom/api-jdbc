@@ -16,7 +16,7 @@ public class Livro {
         this.titulo = titulo;
         this.genero = genero;
         this.ano = ano;
-        this.dataCriacao = LocalDate.now(); // Cria a data de criação do livro
+        this.dataCriacao = LocalDate.now();
     }
 
     public long getId() { return this.id;}
@@ -29,6 +29,6 @@ public class Livro {
     public void setTitulo(String titulo) { this.titulo = titulo; }
     public void setGenero(String genero) { this.genero = genero; }
     public void setAno(int ano) { this.ano = ano; }
-    public void setDataCriacao(LocalDate dataCriacao) { this.dataCriacao = dataCriacao; }
+    public void setDataCriacao() { this.dataCriacao = LocalDate.now(); } // 
     
 }    
