@@ -26,6 +26,8 @@ public class LivroController implements HttpHandler {
                 String json = new String(is.readAllBytes(), StandardCharsets.UTF_8);
                 // Converte a String json para o DTO
                 LivroRequestDTO dto = gson.fromJson(json, LivroRequestDTO.class);
+
+                
             }
         }
     }
