@@ -1,8 +1,9 @@
 package com.biblioteca.service;
 
 import java.time.Year;
+import java.util.List;
 
-import com.biblioteca.dto.LivroRequestDTO;
+import com.biblioteca.dto.*;
 import com.biblioteca.mapper.LivroMapper;
 import com.biblioteca.repository.LivroRepository;
 
@@ -11,14 +12,29 @@ public class LivroService {
 
     public LivroService(LivroRepository repository) {
         this.repository = repository;
-    }    
+    }
 
+    // 1. Cria um novo livro
     public void salvar(LivroRequestDTO livro) {
         validarDTO(livro); // Valida os dados do DTO
         repository.criar(LivroMapper.toEntity(livro)); // Passa para o Repository Convertendo em Entidade
-        
+
     }
 
+    // 2. Buscar um livro pelo título ou parte dele
+    public List<LivroResponseDTO> buscar(LivroRequestDTO livro) {
+        validarDtoNulo(livro);
+        List<LivroResponseDTO> result = repository.buscarLivroPorTitulo(LivroMapper.toEntity(livro));
+
+        if (result.isEmpty()) {
+            throw new RuntimeException("Livro não encontrado. ");
+        }
+
+        return result;
+    }
+
+    // ======= Utilirários ======= //
+    // Valida DTO vindo de um formulário
     public void validarDTO(LivroRequestDTO dto) {
         if (dto == null) {
             throw new RuntimeException("Informe os dados do livro. ");
@@ -35,4 +51,10 @@ public class LivroService {
         }
     }
 
+    // Valida apenas se o DTO é nulo
+    public void validarDtoNulo(LivroRequestDTO dto) {
+        if (dto == null) {
+            throw new RuntimeException("Informe o título do livro que deseja buscar. ");
+        }
+    }
 }
