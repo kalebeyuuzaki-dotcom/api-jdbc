@@ -48,7 +48,7 @@ public class LivroRepository {
         // O service só valida se o DTO está vazio (if (dto = null))
         // O repository retorna o DTO completo se encontrou no banco
         String termoBusca = livro.getTitulo();
-        String sql = "SELECT titulo, genero, autor FROM livro WHERE titulo LIKE ?";
+        String sql = "SELECT titulo, genero, ano FROM livro WHERE titulo LIKE ?";
 
         // Cria a lista que vai guardar cada resultado do ResultSet
         List<LivroResponseDTO> livrosResponseDto = new ArrayList<>();
