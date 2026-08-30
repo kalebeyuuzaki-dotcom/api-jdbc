@@ -50,7 +50,12 @@ public class LivroRepositoryMySQL implements LivroRepository {
         // O controller deve receber o DTO do livro
         // O service só valida se o DTO está vazio (if (dto = null))
         // O repository retorna o DTO completo se encontrou no banco
-        String termoBusca = livro.getTitulo();
+        String termoBusca = (livro != null && livro.getTitulo() != null) ? livro.getTitulo().trim() : "";
+
+        if (termoBusca.isEmpty()) {
+            return new ArrayList<>();
+        }
+
         String sql = "SELECT titulo, genero, ano FROM livro WHERE titulo LIKE ?";
 
         // Cria a lista que vai guardar cada resultado do ResultSet

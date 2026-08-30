@@ -1,6 +1,5 @@
 package com.biblioteca.controller;
 
-import com.google.gson.Gson;
 import java.util.List;
 import java.io.IOException;
 import java.io.InputStream;
@@ -8,6 +7,7 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.net.URI;
 import java.net.URLDecoder;
+import com.google.gson.Gson;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 import com.biblioteca.dto.LivroRequestDTO;
@@ -53,26 +53,30 @@ public class LivroController implements HttpHandler {
     }
 
     private void processarGet(HttpExchange exchange) throws Exception {
-        // Captura os parâmetros da URL (ex: ?titulo=O+Alquimista)
         URI requestURI = exchange.getRequestURI();
         String query = requestURI.getQuery();
-        String titulo = "";
+        String titulo = extrairParametro(query, "titulo");
 
-        if (query != null && query.contains("titulo=")) {
-            // Extrai o valor do parâmetro 'titulo'
-            titulo = query.split("titulo=")[1].split("&")[0];
-            // Decodifica caracteres especiais da URL (como espaços e acentos)
-            titulo = URLDecoder.decode(titulo, StandardCharsets.UTF_8);
-        }
+        // Instancia o DTO diretamente com o parâmetro capturado (ou null/vazio)
+        LivroRequestDTO dto = new LivroRequestDTO(titulo, null, 0);
 
-        // Cria um JSON temporário para o Gson preencher o DTO imutável
-        String jsonFake = "{\"titulo\": \"" + titulo + "\"}";
-        LivroRequestDTO dto = gson.fromJson(jsonFake, LivroRequestDTO.class);
-
+        // A validação de busca vazia é delegada para a Service/Repository
         List<LivroResponseDTO> livroResponseDTOs = livroService.buscar(dto);
-        String respostaJson = gson.toJson(livroResponseDTOs);
 
+        String respostaJson = gson.toJson(livroResponseDTOs);
         enviarResposta(exchange, 200, respostaJson);
+    }
+
+    private String extrairParametro(String query, String parametro) {
+        if (query == null || query.isEmpty()) return null;
+
+        for (String pair : query.split("&")) {
+            String[] keyVal = pair.split("=");
+            if (keyVal.length > 1 && keyVal[0].equalsIgnoreCase(parametro)) {
+                return URLDecoder.decode(keyVal[1], StandardCharsets.UTF_8);
+            }
+        }
+        return null;
     }
 
     private void enviarResposta(HttpExchange exchange, int statusCode, String corpo) throws IOException {

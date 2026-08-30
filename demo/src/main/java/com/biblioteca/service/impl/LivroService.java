@@ -56,5 +56,8 @@ public class LivroService {
         if (dto == null) {
             throw new RuntimeException("Informe o título do livro que deseja buscar. ");
         }
+        if (dto.titulo() == null || dto.titulo().trim().isEmpty()) {
+            throw new RuntimeException("Informe o título ou parte dele para fazer a busca. ");
+        }
     }
 }
