@@ -21,6 +21,7 @@ public class Main {
 
             // 3. Vincula a rota "/api/livros" ao seu controller
             server.createContext("/api/criar-livro", controller);
+            server.createContext("/api/buscar-livro", controller);
 
             // 4. Inicia o servidor
             server.setExecutor(null); // Usa o executor padrão
@@ -28,6 +29,7 @@ public class Main {
             
             System.out.println("🚀 Servidor Java executando com sucesso em http://localhost:8080");
             System.out.println("Aguardando requisições POST na rota /api/criar-livro...");
+            System.out.println("Aguardando requisições GET na rota /api/buscar/livro...");
 
         } catch (IOException e) {
             System.err.println("Erro ao iniciar o servidor: " + e.getMessage());
