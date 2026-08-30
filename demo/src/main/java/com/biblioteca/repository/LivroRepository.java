@@ -1,5 +1,7 @@
 package com.biblioteca.repository;
 
+import java.util.List;
+import java.util.ArrayList;
 import java.sql.Statement;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -7,6 +9,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 
 import com.biblioteca.config.DatabaseConnection;
+import com.biblioteca.dto.*;
 import com.biblioteca.model.Livro;
 
 public class LivroRepository {
@@ -16,7 +19,7 @@ public class LivroRepository {
         String sql = "INSERT INTO livro (titulo, genero, ano, data_criacao) VALUES (?, ?, ?, ?)";
 
         try (Connection conn = DatabaseConnection.conn();
-             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             stmt.setString(1, livro.getTitulo());
             stmt.setString(2, livro.getGenero());
@@ -24,7 +27,7 @@ public class LivroRepository {
             stmt.setObject(4, livro.getDataCriacao());
 
             stmt.executeUpdate();
-            
+
             // Pega a chave (id) gerada, e insere no id do molde.
             try (ResultSet rs = stmt.getGeneratedKeys()) {
                 if (rs.next()) {
@@ -38,4 +41,37 @@ public class LivroRepository {
             throw new RuntimeException("Erro ao salvar livro. ", e);
         }
     }
+
+    // 2.Buscar livro por título
+    public List<LivroResponseDTO> buscarLivroPorTitulo(Livro livro) {
+        // O controller deve receber o DTO do livro
+        // O service só valida se o DTO está vazio (if (dto = null))
+        // O repository retorna o DTO completo se encontrou no banco
+        String termoBusca = livro.getTitulo();
+        String sql = "SELECT titulo, genero, autor FROM livro WHERE titulo LIKE ?";
+
+        // Cria a lista que vai guardar cada resultado do ResultSet
+        List<LivroResponseDTO> livrosResponseDto = new ArrayList<>();
+
+        try (Connection conn = DatabaseConnection.conn();
+                PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, "%" + termoBusca + "%");
+
+            // Guarda o resultado da busca em um ResultSet
+            try (ResultSet rs = stmt.executeQuery()) {
+
+                // Adiciona a lista cada consulta do ResultSet
+                while (rs.next()) {
+                    livrosResponseDto.add(new LivroResponseDTO(rs));
+                }
+            }
+
+            return livrosResponseDto;
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao consultar livro. ");
+        }
+    }
+
 }
