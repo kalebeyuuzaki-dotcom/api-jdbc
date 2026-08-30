@@ -1,4 +1,4 @@
-package com.biblioteca.repository;
+package com.biblioteca.repository.impl;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -7,11 +7,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Connection;
 import java.sql.SQLException;
-
+import com.biblioteca.repository.LivroRepository;
 import com.biblioteca.config.DatabaseConnection;
 import com.biblioteca.dto.*;
 import com.biblioteca.model.Livro;
-import com.biblioteca.service.LivroRepository;
 
 public class LivroRepositoryMySQL implements LivroRepository {
 
@@ -56,7 +55,7 @@ public class LivroRepositoryMySQL implements LivroRepository {
             return new ArrayList<>();
         }
 
-        String sql = "SELECT titulo, genero, ano FROM livro WHERE titulo LIKE ?";
+        String sql = "SELECT id, titulo, genero, ano FROM livro WHERE titulo LIKE ?";
 
         // Cria a lista que vai guardar cada resultado do ResultSet
         List<LivroResponseDTO> livrosResponseDto = new ArrayList<>();

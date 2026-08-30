@@ -1,4 +1,4 @@
-package com.biblioteca.service;
+package com.biblioteca.repository;
 
 import com.biblioteca.model.Livro;
 import com.biblioteca.dto.LivroResponseDTO;

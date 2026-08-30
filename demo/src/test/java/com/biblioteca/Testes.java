@@ -1,8 +1,8 @@
 package com.biblioteca;
 
-import com.biblioteca.repository.LivroRepositoryMySQL;
-import com.biblioteca.service.impl.LivroService;
+import com.biblioteca.service.LivroService;
 import com.biblioteca.dto.LivroRequestDTO;
+import com.biblioteca.repository.impl.LivroRepositoryMySQL;
 
 public class Testes {
     public static void main(String[] args) {

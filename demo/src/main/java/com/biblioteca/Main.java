@@ -1,7 +1,7 @@
 package com.biblioteca;
 
-import com.biblioteca.repository.*;
-import com.biblioteca.service.impl.LivroService;
+import com.biblioteca.repository.impl.LivroRepositoryMySQL;
+import com.biblioteca.service.LivroService;
 import com.biblioteca.controller.*;
 
 import com.sun.net.httpserver.HttpServer;

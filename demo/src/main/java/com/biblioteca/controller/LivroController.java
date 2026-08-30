@@ -12,7 +12,7 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 import com.biblioteca.dto.LivroRequestDTO;
 import com.biblioteca.dto.LivroResponseDTO;
-import com.biblioteca.service.impl.LivroService;
+import com.biblioteca.service.LivroService;
 
 public class LivroController implements HttpHandler {
     private final LivroService livroService;
