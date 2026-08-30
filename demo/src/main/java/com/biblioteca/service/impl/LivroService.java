@@ -1,16 +1,16 @@
-package com.biblioteca.service;
+package com.biblioteca.service.impl;
 
 import java.time.Year;
 import java.util.List;
 
 import com.biblioteca.dto.*;
 import com.biblioteca.mapper.LivroMapper;
-import com.biblioteca.repository.LivroRepository;
+import com.biblioteca.repository.LivroRepositoryMySQL;
 
 public class LivroService {
-    private final LivroRepository repository;
+    private final LivroRepositoryMySQL repository;
 
-    public LivroService(LivroRepository repository) {
+    public LivroService(LivroRepositoryMySQL repository) {
         this.repository = repository;
     }
 

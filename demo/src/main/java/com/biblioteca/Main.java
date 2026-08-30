@@ -1,7 +1,7 @@
 package com.biblioteca;
 
 import com.biblioteca.repository.*;
-import com.biblioteca.service.*;
+import com.biblioteca.service.impl.LivroService;
 import com.biblioteca.controller.*;
 
 import com.sun.net.httpserver.HttpServer;
@@ -12,7 +12,7 @@ public class Main {
     public static void main(String[] args) {
         try {
             // 1. Instancia as dependências de trás para frente
-            LivroRepository repository = new LivroRepository();
+            LivroRepositoryMySQL repository = new LivroRepositoryMySQL();
             LivroService service = new LivroService(repository);
             LivroController controller = new LivroController(service);
 

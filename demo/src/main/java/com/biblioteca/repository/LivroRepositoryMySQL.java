@@ -11,10 +11,12 @@ import java.sql.SQLException;
 import com.biblioteca.config.DatabaseConnection;
 import com.biblioteca.dto.*;
 import com.biblioteca.model.Livro;
+import com.biblioteca.service.LivroRepository;
 
-public class LivroRepository {
+public class LivroRepositoryMySQL implements LivroRepository {
 
     // 1.Cadastra novo livro
+    @Override
     public void criar(Livro livro) {
         String sql = "INSERT INTO livro (titulo, genero, ano, data_criacao) VALUES (?, ?, ?, ?)";
 
@@ -43,6 +45,7 @@ public class LivroRepository {
     }
 
     // 2.Buscar livro por título
+    @Override
     public List<LivroResponseDTO> buscarLivroPorTitulo(Livro livro) {
         // O controller deve receber o DTO do livro
         // O service só valida se o DTO está vazio (if (dto = null))
@@ -56,7 +59,7 @@ public class LivroRepository {
         try (Connection conn = DatabaseConnection.conn();
                 PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            stmt.setString(1, "%" + termoBusca + "%");
+            stmt.setString(1, '%' + termoBusca + '%');
 
             // Guarda o resultado da busca em um ResultSet
             try (ResultSet rs = stmt.executeQuery()) {

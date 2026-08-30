@@ -1,14 +1,14 @@
 package com.biblioteca;
 
-import com.biblioteca.service.LivroService;
-import com.biblioteca.repository.LivroRepository;
+import com.biblioteca.repository.LivroRepositoryMySQL;
+import com.biblioteca.service.impl.LivroService;
 import com.biblioteca.dto.LivroRequestDTO;
 
 public class Testes {
     public static void main(String[] args) {
 
         // Cria o Repositorio
-        LivroRepository repo = new LivroRepository();
+        LivroRepositoryMySQL repo = new LivroRepositoryMySQL();
         
         // Cria o DTO
         LivroRequestDTO dto = new LivroRequestDTO("Java: Facinho", "Didáticoo", 1444);
