@@ -1,12 +1,11 @@
 package com.biblioteca;
 
+import java.io.IOException;
+import java.net.InetSocketAddress;
 import com.biblioteca.repository.impl.LivroRepositoryMySQL;
 import com.biblioteca.service.LivroService;
 import com.biblioteca.controller.*;
-
 import com.sun.net.httpserver.HttpServer;
-import java.io.IOException;
-import java.net.InetSocketAddress;
 
 public class Main {
     public static void main(String[] args) {
