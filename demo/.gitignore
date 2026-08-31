@@ -5,6 +5,7 @@ target/
 *.war
 
 # Arquivos do ambiente do VS Code
+demo/.vscode/
 .vscode/
 .vscode
 .settings/
