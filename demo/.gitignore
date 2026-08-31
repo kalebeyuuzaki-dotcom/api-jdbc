@@ -6,6 +6,7 @@ target/
 
 # Arquivos do ambiente do VS Code
 .vscode/
+.vscode
 .settings/
 .classpath
 .project
