@@ -15,4 +15,5 @@ target/
 .DS_Store
 Thumbs.db
 
+# Arquivos de variáveis
 .env
