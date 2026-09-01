@@ -4,12 +4,12 @@ import java.time.Year;
 import java.util.List;
 import com.biblioteca.dto.*;
 import com.biblioteca.mapper.LivroMapper;
-import com.biblioteca.repository.impl.LivroRepositoryMySQL;
+import com.biblioteca.repository.*;
 
 public class LivroService {
-    private final LivroRepositoryMySQL repository;
+    private final LivroRepository repository;
 
-    public LivroService(LivroRepositoryMySQL repository) {
+    public LivroService(LivroRepository repository) {
         this.repository = repository;
     }
 
