@@ -1,6 +1,7 @@
 package com.biblioteca.repository.impl;
 
 import java.util.List;
+
 import java.util.ArrayList;
 import java.sql.Statement;
 import java.sql.PreparedStatement;
@@ -41,11 +42,7 @@ public class LivroRepositoryMySQL {
         }
     }
 
-    // 2.Buscar livro por título
     public List<LivroResponseDTO> buscarLivroPorTitulo(Livro livro) {
-        // O controller deve receber o DTO do livro
-        // O service só valida se o DTO está vazio (if (dto = null))
-        // O repository retorna o DTO completo se encontrou no banco
         String termoBusca = (livro != null && livro.getTitulo() != null) ? livro.getTitulo().trim() : "";
 
         if (termoBusca.isEmpty()) {
@@ -75,6 +72,44 @@ public class LivroRepositoryMySQL {
 
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao consultar livro. ");
+        }
+    }
+
+    // 3. Atualiza um livro via método PATCH
+    public void atualizar(Livro livro) {
+        StringBuilder sql = new StringBuilder("UPDATE livro SET ");
+        List<Object> parametros = new ArrayList<>();
+
+        if (livro.getTitulo() != null) {
+            sql.append("titulo = ?, ");
+            parametros.add(livro.getTitulo());
+        }
+
+        if (livro.getGenero() != null) {
+            sql.append("genero = ?, ");
+            parametros.add(livro.getGenero());
+        }
+
+        if (livro.getAno() != null) {
+            sql.append("ano = ?, ");
+            parametros.add(livro.getAno());
+        }
+
+        sql.setLength(sql.length() - 2);
+        sql.append(" WHERE id = ?");
+        parametros.add(livro.getId());
+
+        try (Connection conn = DatabaseConnection.conn();
+                PreparedStatement stmt = conn.prepareStatement(sql.toString())) {
+
+            for (int i = 0; i < parametros.size(); i++) {
+                stmt.setObject(i + 1, parametros.get(i));
+            }
+
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao atualizar livro no banco de dados. ", e);
         }
     }
 
