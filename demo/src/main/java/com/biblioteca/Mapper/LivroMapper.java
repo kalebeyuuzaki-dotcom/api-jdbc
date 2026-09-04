@@ -10,8 +10,8 @@ public class LivroMapper {
         }
 
         Livro livro = new Livro();
-        livro.setTitulo(dto.titulo());
-        livro.setGenero(dto.genero());
+        livro.setTitulo(dto.titulo().toUpperCase());
+        livro.setGenero(dto.genero().toUpperCase());
         livro.setAno(dto.ano());
         livro.setDataCriacao();
 

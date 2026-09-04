@@ -1,7 +1,7 @@
 package com.biblioteca.config;
 
-import io.github.cdimascio.dotenv.Dotenv; // buscar as variáveis de ambiente
-import java.sql.Connection; // Instancia um objeto para fazer conexões ao banco
+import io.github.cdimascio.dotenv.Dotenv;
+import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
@@ -11,7 +11,6 @@ public class DatabaseConnection {
     private static final String user = dotenv.get("DB_USER");
     private static final String password = dotenv.get("DB_PASSWORD");
 
-    // Construtor privado.
     private DatabaseConnection() {}
 
     public static Connection conn() {    

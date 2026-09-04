@@ -7,15 +7,13 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Connection;
 import java.sql.SQLException;
-import com.biblioteca.repository.LivroRepository;
 import com.biblioteca.config.DatabaseConnection;
 import com.biblioteca.dto.*;
 import com.biblioteca.model.Livro;
 
-public class LivroRepositoryMySQL implements LivroRepository {
+public class LivroRepositoryMySQL {
 
     // 1.Cadastra novo livro
-    @Override
     public void criar(Livro livro) {
         String sql = "INSERT INTO livro (titulo, genero, ano, data_criacao) VALUES (?, ?, ?, ?)";
 
@@ -44,7 +42,6 @@ public class LivroRepositoryMySQL implements LivroRepository {
     }
 
     // 2.Buscar livro por título
-    @Override
     public List<LivroResponseDTO> buscarLivroPorTitulo(Livro livro) {
         // O controller deve receber o DTO do livro
         // O service só valida se o DTO está vazio (if (dto = null))

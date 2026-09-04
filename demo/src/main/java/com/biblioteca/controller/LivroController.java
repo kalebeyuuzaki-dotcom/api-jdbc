@@ -27,12 +27,16 @@ public class LivroController implements HttpHandler {
         String metodo = exchange.getRequestMethod();
 
         try {
-            if ("POST".equals(metodo)) {
-                processarPost(exchange);
-            } else if ("GET".equals(metodo)) {
-                processarGet(exchange);
-            } else {
-                exchange.sendResponseHeaders(405, -1); // Method Not Allowed
+            switch (metodo) {
+                case "POST":
+                    processarPost(exchange);
+                    break;
+                case "GET":
+                    processarGet(exchange);
+                    break;
+                default:
+                    exchange.sendResponseHeaders(405, -1);
+                    break;
             }
         } catch (Exception e) {
             enviarErro(exchange, e.getMessage());
@@ -89,7 +93,9 @@ public class LivroController implements HttpHandler {
     }
 
     private void enviarErro(HttpExchange exchange, String mensagemErro) throws IOException {
-        String erroJson = "{\"erro\": \"" + mensagemErro + "\"}";
+        java.util.Map<String, String> erroMap = new java.util.HashMap<>();
+        erroMap.put("erro", mensagemErro != null ? mensagemErro : "Erro interno no servidor");
+        String erroJson = gson.toJson(erroMap);
         enviarResposta(exchange, 500, erroJson);
     }
 }
