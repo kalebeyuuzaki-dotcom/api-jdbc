@@ -51,7 +51,7 @@ public class LivroService {
         }
     }
 
-    // Valida apenas se o DTO é nulo
+    // Valida apenas se o DTO e título é nulo 
     public void validarDtoNulo(LivroRequestDTO dto) {
         if (dto == null) {
             throw new RuntimeException("Informe o título do livro que deseja buscar. ");

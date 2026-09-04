@@ -62,7 +62,7 @@ public class LivroController implements HttpHandler {
         String titulo = extrairParametro(query, "titulo");
 
         // Instancia o DTO diretamente com o parâmetro capturado (ou null/vazio)
-        LivroRequestDTO dto = new LivroRequestDTO(titulo, null, 0);
+        LivroRequestDTO dto = new LivroRequestDTO(titulo, "", 0);
 
         // A validação de busca vazia é delegada para a Service/Repository
         List<LivroResponseDTO> livroResponseDTOs = livroService.buscar(dto);
