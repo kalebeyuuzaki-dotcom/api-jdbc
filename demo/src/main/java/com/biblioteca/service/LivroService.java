@@ -6,7 +6,6 @@ import com.biblioteca.mapper.LivroMapper;
 import java.time.Year;
 import java.util.List;
 
-
 public class LivroService {
     private final LivroRepositoryMySQL repository;
 
@@ -22,15 +21,22 @@ public class LivroService {
     }
 
     // 2. Buscar um livro pelo título ou parte dele
-    public List<LivroResponseDTO> buscar(LivroRequestDTO livro) {
-        validarDtoNulo(livro);
-        List<LivroResponseDTO> result = repository.buscarLivroPorTitulo(LivroMapper.toEntity(livro));
+    public List<LivroResponseDTO> buscar(LivroRequestDTO dto) {
+        validarDtoNulo(dto);
+        List<LivroResponseDTO> result = repository.buscarLivroPorTitulo(LivroMapper.toEntity(dto));
 
         if (result.isEmpty()) {
             throw new RuntimeException("Livro não encontrado. ");
         }
 
         return result;
+    }
+
+    public LivroResponseDTO atualizar(LivroRequestDtoToPatch dto) {
+        validarLivroDtoPatch(dto);
+        LivroResponseDTO result = repository.atualizar(LivroMapper.toEntityToPatch(dto));
+        return result;
+
     }
 
     // ======= Utilirários ======= //
@@ -51,13 +57,32 @@ public class LivroService {
         }
     }
 
-    // Valida apenas se o DTO e título é nulo 
+    // Valida apenas se o DTO e título é nulo
     public void validarDtoNulo(LivroRequestDTO dto) {
         if (dto == null) {
             throw new RuntimeException("Informe o título do livro que deseja buscar. ");
         }
         if (dto.titulo() == null || dto.titulo().trim().isEmpty()) {
             throw new RuntimeException("Informe o título ou parte dele para fazer a busca. ");
+        }
+    }
+
+    // Valida campos do DTO para método PATCH
+    public void validarLivroDtoPatch(LivroRequestDtoToPatch dto) {
+        if (dto.id() == null ) {
+            throw new RuntimeException("O ID do livro é obrigatório. ");
+        }
+
+        if (dto.titulo() == null && dto.genero() == null && dto.ano() == null) {
+            throw new RuntimeException("Informe ao menos um campo para atualização. ");
+        }
+
+        if (dto.titulo() != null && dto.titulo().trim().isEmpty()) {
+            throw new RuntimeException("O novo título não pode ser vazio. ");
+        }
+
+        if (dto.genero() != null && dto.genero().trim().isEmpty()) {
+            throw new RuntimeException("O novo título não pode ser vazio. ");
         }
     }
 }

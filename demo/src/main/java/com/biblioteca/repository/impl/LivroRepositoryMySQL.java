@@ -76,9 +76,10 @@ public class LivroRepositoryMySQL {
     }
 
     // 3. Atualiza um livro via método PATCH
-    public void atualizar(Livro livro) {
+    public LivroResponseDTO atualizar(Livro livro) {
         StringBuilder sql = new StringBuilder("UPDATE livro SET ");
         List<Object> parametros = new ArrayList<>();
+        String sqlSelect = "SELECT id, titulo, genero, ano FROM livro WHERE id = ?";
 
         if (livro.getTitulo() != null) {
             sql.append("titulo = ?, ");
@@ -100,14 +101,28 @@ public class LivroRepositoryMySQL {
         parametros.add(livro.getId());
 
         try (Connection conn = DatabaseConnection.conn();
-                PreparedStatement stmt = conn.prepareStatement(sql.toString())) {
+                PreparedStatement updateStmt = conn.prepareStatement(sql.toString())) {
 
             for (int i = 0; i < parametros.size(); i++) {
-                stmt.setObject(i + 1, parametros.get(i));
+                updateStmt.setObject(i + 1, parametros.get(i));
             }
 
-            stmt.executeUpdate();
+            int linhaAfetada = updateStmt.executeUpdate();
 
+            if (linhaAfetada > 0) {
+
+                try (PreparedStatement selectStmt = conn.prepareStatement(sqlSelect)) {
+                    selectStmt.setLong(1, livro.getId());
+
+                    try (ResultSet rs = selectStmt.executeQuery()) {
+                        if (rs.next()) {
+                            return new LivroResponseDTO(rs);
+                        }
+                    } 
+                }
+            }
+            return null;
+            
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao atualizar livro no banco de dados. ", e);
         }

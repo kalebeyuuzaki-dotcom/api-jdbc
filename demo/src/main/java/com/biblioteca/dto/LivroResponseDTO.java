@@ -7,7 +7,7 @@ public record LivroResponseDTO(
     long id,
     String titulo,
     String genero,
-    int ano
+    Integer ano
 ) {
     public LivroResponseDTO(ResultSet rs) throws SQLException {
         this(
