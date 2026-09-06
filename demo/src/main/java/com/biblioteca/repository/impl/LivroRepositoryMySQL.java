@@ -118,13 +118,27 @@ public class LivroRepositoryMySQL {
                         if (rs.next()) {
                             return new LivroResponseDTO(rs);
                         }
-                    } 
+                    }
                 }
             }
             return null;
-            
+
         } catch (SQLException e) {
             throw new RuntimeException("Erro ao atualizar livro no banco de dados. ", e);
+        }
+    }
+
+    public boolean existePorId(Long id) {
+        String sql = "SELECT 1 FROM livro WHERE id = ?";
+        try (Connection conn = DatabaseConnection.conn();
+                PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setLong(1, id);
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next(); // Retorna true se achar o ID, false se não achar
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao verificar existência do livro.", e);
         }
     }
 

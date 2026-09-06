@@ -98,4 +98,5 @@ public class LivroController implements HttpHandler {
         String erroJson = gson.toJson(erroMap);
         enviarResposta(exchange, 500, erroJson);
     }
+
 }

@@ -32,7 +32,11 @@ public class LivroService {
         return result;
     }
 
+    // 3. Atualiza campos do livro via método HTTP patch
     public LivroResponseDTO atualizar(LivroRequestDtoToPatch dto) {
+        if (!repository.existePorId(dto.id())) {
+        throw new RuntimeException("Não é possível atualizar: Livro com ID " + dto.id() + " não encontrado. ");
+    }
         validarLivroDtoPatch(dto);
         LivroResponseDTO result = repository.atualizar(LivroMapper.toEntityToPatch(dto));
         return result;
@@ -41,7 +45,7 @@ public class LivroService {
 
     // ======= Utilirários ======= //
     // Valida DTO vindo de um formulário
-    public void validarDTO(LivroRequestDTO dto) {
+    private void validarDTO(LivroRequestDTO dto) {
         if (dto == null) {
             throw new RuntimeException("Informe os dados do livro. ");
         }
@@ -58,7 +62,7 @@ public class LivroService {
     }
 
     // Valida apenas se o DTO e título é nulo
-    public void validarDtoNulo(LivroRequestDTO dto) {
+    private void validarDtoNulo(LivroRequestDTO dto) {
         if (dto == null) {
             throw new RuntimeException("Informe o título do livro que deseja buscar. ");
         }
@@ -68,7 +72,7 @@ public class LivroService {
     }
 
     // Valida campos do DTO para método PATCH
-    public void validarLivroDtoPatch(LivroRequestDtoToPatch dto) {
+    private void validarLivroDtoPatch(LivroRequestDtoToPatch dto) {
         if (dto.id() == null ) {
             throw new RuntimeException("O ID do livro é obrigatório. ");
         }
